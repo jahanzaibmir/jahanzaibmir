@@ -39,7 +39,7 @@ def main():
     d = json.loads(args.data.read_text()) if args.data else data.fetch()
     if args.save:
         args.save.write_text(json.dumps(d))
-    gh, ws = d["github"], d["wireshark"]
+    gh = d["github"]
 
     OUT.mkdir(exist_ok=True)
     written = []
@@ -50,11 +50,13 @@ def main():
 
     for theme in ("light", "dark"):
         write(f"banner-{theme}.svg", scene.build(theme))
-        for key, icon, label in SOCIALS:
-            write(f"social-{key}-{theme}.svg", parts.pill(theme, icon, label))
-        for name in FEATURED:
-            write(f"repo-{name.lower()}-{theme}.svg", parts.project_card(theme, gh["repos"][name]))
-        write(f"wireshark-{theme}.svg", parts.upstream(theme, ws["mrs"], ws["commits"]))
+        write(f"footer-{theme}.svg", scene.footer(theme))
+        for i, (key, icon, label) in enumerate(SOCIALS):
+            write(f"social-{key}-{theme}.svg", parts.pill(theme, icon, label, i))
+        for key, title in (("projects", "Projects"), ("tools", "Tools")):
+            write(f"h-{key}-{theme}.svg", parts.heading(theme, title))
+        for i, name in enumerate(FEATURED):
+            write(f"repo-{name.lower()}-{theme}.svg", parts.project_card(theme, gh["repos"][name], i))
         write(f"tools-{theme}.svg", parts.tools(theme))
 
     total = sum(n for _, n in written)

@@ -12,7 +12,7 @@
   <a href="mailto:jahanzaibashraf1318@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/social-email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/social-email-light.svg" height="40"></picture></a>
 </p>
 
-### Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/h-projects-dark.svg"><img alt="Projects" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/h-projects-light.svg" width="100%"></picture>
 
 <p align="center">
   <a href="https://github.com/jahanzaibmir/relis"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/repo-relis-dark.svg"><img alt="relis: a 64-bit x86_64 kernel built from scratch in C and Assembly" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/repo-relis-light.svg" width="49%"></picture></a>
@@ -27,10 +27,10 @@
   <a href="https://github.com/jahanzaibmir/canyon-runner"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/repo-canyon-runner-dark.svg"><img alt="Canyon Runner: an endless runner in x86-64 Assembly for Windows" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/repo-canyon-runner-light.svg" width="49%"></picture></a>
 </p>
 
-### Open source
-
-<a href="https://gitlab.com/wireshark/wireshark/-/merge_requests?scope=all&state=merged&author_username=jahanzaibmir"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/wireshark-dark.svg"><img alt="My merged merge requests in Wireshark" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/wireshark-light.svg" width="100%"></picture></a>
-
-### Tools
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/h-tools-dark.svg"><img alt="Tools" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/h-tools-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/tools-dark.svg"><img alt="C, C++, x86-64 Assembly, Python, Go, Java, Dart, TypeScript, JavaScript, Bash, Lua, Linux, Arch Linux, Kali Linux, Wireshark, Burp Suite, Metasploit, Snort, Docker, QEMU, Git, GitLab, Qt, CMake" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/tools-light.svg" width="100%"></picture>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/footer-dark.svg"><img alt="A cat asleep in a meadow" src="https://raw.githubusercontent.com/jahanzaibmir/jahanzaibmir/main/assets/footer-light.svg" width="100%"></picture>

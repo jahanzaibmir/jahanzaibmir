@@ -1,17 +1,13 @@
-"""Live data for the cards: public repos (GitHub GraphQL) and Wireshark MRs (GitLab API).
+"""Live data for the project cards: public repos from the GitHub GraphQL API.
 
 Needs GITHUB_TOKEN (the Actions token is enough; locally: `gh auth token`).
 """
 
 import json
 import os
-import urllib.parse
 import urllib.request
 
 LOGIN = "jahanzaibmir"
-GITLAB_USER = "jahanzaibmir"
-GITLAB_PROJECT = "wireshark/wireshark"
-GITLAB_EMAIL = "jahanzaibashraf1318@gmail.com"
 
 REPOS_QUERY = """
 query($login: String!) {
@@ -47,30 +43,10 @@ def github():
     return {"repos": {r["name"]: r for r in repos}}
 
 
-def wireshark():
-    pid = urllib.parse.quote(GITLAB_PROJECT, safe="")
-    base = f"https://gitlab.com/api/v4/projects/{pid}"
-    q = urllib.parse.urlencode({"author_username": GITLAB_USER, "state": "merged", "per_page": 100})
-    mrs = sorted(_get(f"{base}/merge_requests?{q}"), key=lambda m: m["merged_at"], reverse=True)
-    commits, page = 0, 1
-    while True:
-        q = urllib.parse.urlencode({"author": GITLAB_EMAIL, "ref_name": "master", "per_page": 100, "page": page})
-        batch = _get(f"{base}/repository/commits?{q}")
-        commits += len(batch)
-        if len(batch) < 100:
-            break
-        page += 1
-    return {
-        "commits": commits,
-        "mrs": [{"iid": m["iid"], "title": m["title"], "merged": m["merged_at"][:10], "url": m["web_url"]} for m in mrs],
-    }
-
-
 def fetch():
-    return {"github": github(), "wireshark": wireshark()}
+    return {"github": github()}
 
 
 if __name__ == "__main__":
     d = fetch()
     print("repos:", sorted(d["github"]["repos"]))
-    print("wireshark:", d["wireshark"]["commits"], "commits,", len(d["wireshark"]["mrs"]), "MRs")
