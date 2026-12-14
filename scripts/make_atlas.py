@@ -7,7 +7,7 @@ and nothing for GitHub's image proxy CSP to block.
     uv pip install fonttools uharfbuzz
     python make_atlas.py --fonts <dir with the .ttf files> --icons <dir of simple-icons .svg>
 
-Fonts (SIL Open Font License): Instrument Serif, IBM Plex Mono, IBM Plex Sans.
+Font (SIL Open Font License): IBM Plex Sans.
 Icons: simple-icons (CC0).
 """
 
@@ -26,10 +26,6 @@ HERE = pathlib.Path(__file__).parent
 
 FONTS = {
     # key: (file, variable-axis instance or None, kerning?)
-    "serif": ("InstrumentSerif-Regular.ttf", None, True),
-    "serif-i": ("InstrumentSerif-Italic.ttf", None, True),
-    "mono": ("IBMPlexMono-Regular.ttf", None, False),
-    "mono-m": ("IBMPlexMono-Medium.ttf", None, False),
     "sans": ("IBMPlexSans[wdth,wght].ttf", {"wght": 400, "wdth": 100}, True),
     "sans-m": ("IBMPlexSans[wdth,wght].ttf", {"wght": 500, "wdth": 100}, True),
 }
@@ -41,7 +37,7 @@ ICONS = [
     "c", "cplusplus", "python", "go", "openjdk", "dart", "typescript",
     "javascript", "gnubash", "lua", "linux", "archlinux", "kalilinux",
     "wireshark", "burpsuite", "metasploit", "snort", "docker", "qemu",
-    "git", "qt", "cmake", "neovim",
+    "git", "qt", "cmake",
 ]
 
 

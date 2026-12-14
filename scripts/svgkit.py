@@ -11,33 +11,23 @@ ATLAS = json.loads((pathlib.Path(__file__).parent / "atlas.json").read_text())
 FONTS = ATLAS["fonts"]
 ICONS = ATLAS["icons"]
 
-# Short prefixes keep glyph ids small: <use href="#c61"/> is mono "a".
-FONT_ID = {"serif": "a", "serif-i": "b", "mono": "c", "mono-m": "d", "sans": "e", "sans-m": "f"}
+# Short prefixes keep glyph ids small: <use href="#e61"/> is sans "a".
+FONT_ID = {"sans": "e", "sans-m": "f"}
 
 THEMES = {
     "light": {
-        "bg": "#FBFBF9",
         "panel": "#FFFFFF",
-        "border": "#E3E2DD",
-        "ink": "#151515",
-        "ink2": "#55555A",
-        "ink3": "#8E8D89",
-        "faint": "#D5D4CF",
-        "grid": "#ECEBE6",
-        "accent": "#E0482D",
-        "shade": "#000000",
+        "border": "#DFE3E8",
+        "ink": "#26303A",
+        "ink2": "#56616C",
+        "ink3": "#8A939C",
     },
     "dark": {
-        "bg": "#141415",
-        "panel": "#161617",
-        "border": "#2A2A2D",
-        "ink": "#EDEDEA",
-        "ink2": "#A4A4A0",
-        "ink3": "#707070",
-        "faint": "#3A3A3D",
-        "grid": "#222224",
-        "accent": "#F2603F",
-        "shade": "#000000",
+        "panel": "#16151A",
+        "border": "#2B2930",
+        "ink": "#ECE9EE",
+        "ink2": "#B2ACB8",
+        "ink3": "#7E7885",
     },
 }
 
@@ -81,11 +71,17 @@ def wrap(s, font, size, max_w, tracking=0.0):
 
 
 def ellipsize(s, font, size, max_w):
+    """Trim to fit, preferring a word boundary, and end with an ellipsis."""
+    s = s.rstrip(" …")
     if text_width(s, font, size) <= max_w:
         return s
+    words = s.split()
+    while len(words) > 1 and text_width(" ".join(words) + "…", font, size) > max_w:
+        words.pop()
+    s = " ".join(words).rstrip(",.;:")
     while s and text_width(s + "…", font, size) > max_w:
         s = s[:-1]
-    return s.rstrip() + "…"
+    return s + "…"
 
 
 class Svg:
